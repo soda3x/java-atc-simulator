@@ -1,0 +1,3 @@
+async function refresh(){const response=await fetch('/api/tracks',{credentials:'same-origin'});if(!response.ok)return;const tracks=await response.json();render(tracks)}
+function render(tracks){document.getElementById('tracks').innerHTML=tracks.map(t=>`<div class="track"><strong>${t.callsign}</strong><span>${t.latitude.toFixed(4)}, ${t.longitude.toFixed(4)}</span><span>${t.altitudeFeet} ft</span><span>${t.headingDegrees}°</span><span>${t.groundSpeedKnots} kt</span></div>`).join('')}
+const socket=new SockJS('/ws');const stomp=Stomp.over(socket);stomp.debug=null;stomp.connect({},()=>stomp.subscribe('/topic/tracks',message=>render(JSON.parse(message.body)))) ;refresh();

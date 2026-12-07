@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ATC Training Simulator</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header><h1>ATC Training Simulator</h1><span class="badge">SIMULATION ONLY</span></header>
+    <p class="warning">Synthetic data only. No live aircraft feeds, clearances, or operational ATC integration.</p>
+    <section class="panel"><h2>Simulated tracks</h2><div id="tracks"></div></section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

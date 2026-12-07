@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${JDBC_URL:jdbc:h2:mem:atc;DB_CLOSE_DELAY=-1}
+    username: ${JDBC_USERNAME:sa}
+    password: ${JDBC_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+server:
+  port: ${PORT:8080}
